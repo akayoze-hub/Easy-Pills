@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Easy Pills - Smart Medication Adherence</title>
+    <meta name="description" content="Enterprise-grade IoT ecosystem integrating biometric security, precision robotics, and cloud telemetry for medication adherence." />
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23C17F59' rx='20' width='100' height='100'/><text y='.9em' x='50%' text-anchor='middle' font-size='65'>💊</text></svg>" type="image/svg+xml">
+    
+    <!-- Fonts - Elegant & Professional like Caleb Raney -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- GSAP for scroll animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+    
+    <!-- Lenis Smooth Scroll (like Caleb Raney) -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Three.js for 3D Model Viewer -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Grain Texture Overlay -->
+    <div class="grain-overlay"></div>
+
+    <!-- Smooth Circle Background Elements -->
+    <div class="bg-circles">
+        <div class="bg-circle bg-circle-1"></div>
+        <div class="bg-circle bg-circle-2"></div>
+    </div>
+
+    <!-- Cursor follower -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursor-follower"></div>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <!-- Pill Animation -->
+        <div class="preloader-pill">
+            <div class="preloader-pill-outline"></div>
+        </div>
+        <div class="preloader-content">
+            <div class="preloader-logo">
+                <span class="preloader-text" data-en="Easy" data-ar="إيزي">Easy</span>
+                <span class="preloader-text accent" data-en="Pills" data-ar="بيلز">Pills</span>
+            </div>
+            <div class="preloader-line"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo" data-magnetic>
+                <div class="nav-logo-icon">
+                    <i data-lucide="pill"></i>
+                </div>
+                <span class="nav-logo-text">Easy<span class="italic">Pills</span></span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#mission" class="nav-link" data-magnetic>
+                    <span class="nav-link-text" data-en="Mission" data-ar="المهمة">Mission</span>
+                </a>
+                <a href="#technology" class="nav-link" data-magnetic>
+                    <span class="nav-link-text" data-en="Technology" data-ar="التقنية">Technology</span>
+                </a>
+                <a href="#device-model" class="nav-link" data-magnetic>
+                    <span class="nav-link-text" data-en="3D Model" data-ar="نموذج ثلاثي الأبعاد">3D Model</span>
+                </a>
+                <a href="#mobile-app" class="nav-link" data-magnetic>
+                    <span class="nav-link-text" data-en="Mobile App" data-ar="تطبيق الهاتف">Mobile App</span>
+                </a>
+                <a href="#process" class="nav-link" data-magnetic>
+                    <span class="nav-link-text" data-en="Process" data-ar="العملية">Process</span>
+                </a>
+                <a href="#gallery" class="nav-link" data-magnetic>
+                    <span class="nav-link-text" data-en="Gallery" data-ar="المعرض">Gallery</span>
+                </a>
+                <a href="#team" class="nav-link" data-magnetic>
+                    <span class="nav-link-text" data-en="Team" data-ar="الفريق">Team</span>
+                </a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="#contact" class="btn btn-primary btn-nav" data-magnetic>
+                    <span data-en="Contact Us" data-ar="تواصل معنا">Contact Us</span>
+                </a>
+                <button class="lang-toggle" id="lang-toggle" aria-label="Toggle language" data-magnetic>
+                    <span class="lang-text" id="lang-text">العربية</span>
+                </button>
+                <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+                    <span class="nav-toggle-line"></span>
+                    <span class="nav-toggle-line"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu - Full Screen Overlay -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-inner">
+            <a href="#mission" class="mobile-menu-link">
+                <span class="mobile-menu-link-number">01</span>
+                <span class="mobile-menu-link-text" data-en="Mission" data-ar="المهمة">Mission</span>
+            </a>
+            <a href="#technology" class="mobile-menu-link">
+                <span class="mobile-menu-link-number">02</span>
+                <span class="mobile-menu-link-text" data-en="Technology" data-ar="التقنية">Technology</span>
+            </a>
+            <a href="#device-model" class="mobile-menu-link">
+                <span class="mobile-menu-link-number">03</span>
+                <span class="mobile-menu-link-text" data-en="3D Model" data-ar="نموذج ثلاثي الأبعاد">3D Model</span>
+            </a>
+            <a href="#mobile-app" class="mobile-menu-link">
+                <span class="mobile-menu-link-number">04</span>
+                <span class="mobile-menu-link-text" data-en="Mobile App" data-ar="تطبيق الهاتف">Mobile App</span>
+            </a>
+            <a href="#process" class="mobile-menu-link">
+                <span class="mobile-menu-link-number">05</span>
+                <span class="mobile-menu-link-text" data-en="Process" data-ar="العملية">Process</span>
+            </a>
+            <a href="#gallery" class="mobile-menu-link">
+                <span class="mobile-menu-link-number">06</span>
+                <span class="mobile-menu-link-text" data-en="Gallery" data-ar="المعرض">Gallery</span>
+            </a>
+            <a href="#team" class="mobile-menu-link">
+                <span class="mobile-menu-link-number">07</span>
+                <span class="mobile-menu-link-text" data-en="Team" data-ar="الفريق">Team</span>
+            </a>
+            <a href="#contact" class="mobile-menu-link">
+                <span class="mobile-menu-link-number">08</span>
+                <span class="mobile-menu-link-text" data-en="Contact" data-ar="تواصل">Contact</span>
+            </a>
+            <button class="mobile-lang-toggle" id="mobile-lang-toggle">
+                <span>🌐</span>
+                <span data-en="العربية" data-ar="English">العربية</span>
+            </button>
+        </div>
+    </div>
+
+    <main id="main-content">
+        <!-- Hero Section - Caleb Raney Inspired -->
+        <section class="hero" id="hero">
+            <div class="hero-circle hero-circle-1"></div>
+            <div class="hero-circle hero-circle-2"></div>
+            
+            <div class="hero-content">
+                <div class="hero-badge" data-speed="0.9">
+                    <span class="hero-badge-dot"></span>
+                    <span class="hero-badge-text" data-en="Senior Design Project 2026" data-ar="مشروع التصميم النهائي 2026">Senior Design Project 2026</span>
+                </div>
+
+                <h1 class="hero-title" id="hero-title">
+                    <span class="hero-title-line">
+                        <span class="hero-word" data-text="Easy Pills">Easy Pills</span>
+                        <span class="hero-word italic" data-text="is a">is a</span>
+                    </span>
+                    <span class="hero-title-line">
+                        <span class="hero-word italic" data-text="smart">smart</span>
+                        <span class="hero-word" data-text="medication">medication</span>
+                    </span>
+                    <span class="hero-title-line">
+                        <span class="hero-word" data-text="adherence system">adherence system</span>
+                    </span>
+                </h1>
+
+                <div class="hero-actions">
+                    <a href="#technology" class="btn btn-primary" data-magnetic>
+                        <span data-en="See Our Work" data-ar="شاهد عملنا">See Our Work</span>
+                    </a>
+                    <a href="#contact" class="btn btn-outline" data-magnetic>
+                        <span data-en="Get in Touch" data-ar="تواصل معنا">Get in Touch</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-scroll">
+                <div class="hero-scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- Mission Section -->
+        <section class="section mission-section" id="mission">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number" data-reveal>01</span>
+                    <h2 class="section-label" data-reveal data-en="The Challenge" data-ar="التحدي">The Challenge</h2>
+                </div>
+
+                <div class="mission-grid">
+                    <div class="mission-problem">
+                        <h3 class="mission-title" data-reveal data-en="The Adherence Crisis" data-ar="أزمة الالتزام بالأدوية">
+                            The Adherence <span class="italic">Crisis</span>
+                        </h3>
+                        <p class="mission-text" data-reveal data-en="Medication non-adherence accounts for nearly 50% of treatment failures and 125,000 deaths annually. The inability to track, verify, and dispense medication securely creates a gap in the healthcare continuum." data-ar="يُشكّل عدم الالتزام بتناول الأدوية ما يقارب 50٪ من حالات فشل العلاج و125,000 حالة وفاة سنوياً. إن عدم القدرة على تتبع الأدوية والتحقق منها وتوزيعها بشكل آمن يخلق فجوة في منظومة الرعاية الصحية.">
+                            Medication non-adherence accounts for nearly 50% of treatment failures 
+                            and 125,000 deaths annually. The inability to track, verify, and dispense 
+                            medication securely creates a gap in the healthcare continuum.
+                        </p>
+
+                        <div class="stats-grid-new">
+                            <div class="stat-card-new" data-reveal>
+                                <p class="stat-card-label"><span class="stat-highlight" data-en="Treatment failure" data-ar="نسبة فشل العلاج">Treatment failure</span> <span data-en="rate due to" data-ar="بسبب">rate due to</span></p>
+                                <p class="stat-card-sublabel" data-en="non-adherence worldwide" data-ar="عدم الالتزام بالعلاج عالمياً">non-adherence worldwide</p>
+                                <div class="stat-visual">
+                                    <div class="stat-dots-pattern">
+                                        <div class="dots-grid">
+                                            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                                            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                                            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                                        </div>
+                                    </div>
+                                    <span class="stat-value-large">50%</span>
+                                </div>
+                            </div>
+                            <div class="stat-card-new" data-reveal>
+                                <p class="stat-card-label"><span class="stat-highlight" data-en="$100+ billion" data-ar="أكثر من 100 مليار دولار">$100+ billion</span> <span data-en="in annual" data-ar="سنوياً في">in annual</span></p>
+                                <p class="stat-card-sublabel" data-en="healthcare costs from non-adherence" data-ar="تكاليف الرعاية الصحية بسبب عدم الالتزام">healthcare costs from non-adherence</p>
+                                <div class="stat-visual">
+                                    <div class="stat-bar-chart">
+                                        <span class="bar bar-1"></span>
+                                        <span class="bar bar-2"></span>
+                                        <span class="bar bar-3"></span>
+                                        <span class="bar bar-4"></span>
+                                        <span class="bar bar-5"></span>
+                                        <span class="bar bar-6"></span>
+                                        <span class="bar bar-7"></span>
+                                        <span class="bar bar-8"></span>
+                                        <span class="bar bar-9"></span>
+                                        <span class="bar bar-10"></span>
+                                    </div>
+                                    <span class="stat-value-large">$100B+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Side Image -->
+                    <div class="mission-image-wrapper" data-reveal>
+                        <img src="images/EasyPills-Image3.png" alt="Easy Pills Device" class="mission-image" />
+                    </div>
+                </div>
+
+                <div class="mission-solution" id="solution">
+                    <div class="section-header">
+                        <h2 class="section-label" data-reveal data-en="The Solution" data-ar="الحل">The Solution</h2>
+                    </div>
+                    <h3 class="mission-title" data-reveal data-en="Intelligent Automation" data-ar="الأتمتة الذكية">
+                        Intelligent <span class="italic">Automation</span>
+                    </h3>
+                    <p class="mission-text" data-reveal data-en="Easy Pills creates a closed-loop system. By combining biometric authentication with automated dispensing motors and cloud logging, we eliminate human error and unauthorized access." data-ar="يُنشئ نظام إيزي بيلز حلقة مغلقة متكاملة. من خلال دمج المصادقة البيومترية مع محركات التوزيع الآلي وتسجيل البيانات السحابية، نقضي على الأخطاء البشرية والوصول غير المصرح به.">
+                        Easy Pills creates a closed-loop system. By combining biometric 
+                        authentication with automated dispensing motors and cloud logging, 
+                        we eliminate human error and unauthorized access.
+                    </p>
+
+                    <ul class="feature-list">
+                        <li class="feature-list-item" data-reveal>
+                            <span class="feature-list-dot"></span>
+                            <span class="feature-list-text" data-en="Zero-Trust Biometric Access" data-ar="الوصول البيومتري بمبدأ انعدام الثقة">Zero-Trust Biometric Access</span>
+                        </li>
+                        <li class="feature-list-item" data-reveal>
+                            <span class="feature-list-dot"></span>
+                            <span class="feature-list-text" data-en="Real-Time Cloud Telemetry" data-ar="القياس السحابي في الوقت الفعلي">Real-Time Cloud Telemetry</span>
+                        </li>
+                        <li class="feature-list-item" data-reveal>
+                            <span class="feature-list-dot"></span>
+                            <span class="feature-list-text" data-en="Precision Stepper Motors" data-ar="محركات خطوية عالية الدقة">Precision Stepper Motors</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology Section -->
+        <section class="section tech-section" id="technology">
+            <div class="container">
+                <div class="section-header section-header-full">
+                    <span class="section-number" data-reveal>02</span>
+                    <h2 class="section-title-large" data-reveal data-en="Technical Specifications" data-ar="المواصفات التقنية">
+                        Technical <span class="italic">Specifications</span>
+                    </h2>
+                    <p class="section-description" data-reveal data-en="A comprehensive overview of the hardware and software subsystems powering the device." data-ar="نظرة شاملة على الأنظمة الفرعية للأجهزة والبرمجيات التي تُشغّل الجهاز.">
+                        A comprehensive overview of the hardware and software 
+                        subsystems powering the device.
+                    </p>
+                </div>
+
+                <div class="tech-grid">
+                    <div class="tech-card" data-tech-card data-reveal>
+                        <div class="tech-card-icon">
+                            <i data-lucide="fingerprint"></i>
+                        </div>
+                        <h3 class="tech-card-title" data-en="Biometric Identity" data-ar="الهوية البيومترية">Biometric Identity</h3>
+                        <p class="tech-card-text" 
+                            data-en="Optical fingerprint sensor enabling secure multi-user authentication." 
+                            data-ar="مستشعر بصمة ضوئي يتيح مصادقة آمنة لعدة مستخدمين.">
+                            Optical fingerprint sensor enabling secure multi-user 
+                             authentication.
+                        </p>
+
+                        <div class="tech-card-detail" 
+                        data-en="The AS608 optical fingerprint module captures fingerprint images and stores up to 1000 fingerprint templates in onboard flash memory. It communicates with the ESP32 via UART to provide authorized access control." 
+                         data-ar="تقوم وحدة البصمة الضوئية AS608 بالتقاط صور البصمات وتخزين ما يصل إلى 1000 قالب بصمة في ذاكرة فلاش مدمجة. وتتواصل مع وحدة ESP32 عبر بروتوكول UART لتوفير التحكم في الوصول المصرح به.">
+                        The AS608 optical fingerprint module captures fingerprint images and stores up to 1000 fingerprint templates in onboard flash memory. It communicates with the ESP32 via UART to provide authorized access control.
+                        </div>
+                    </div>
+
+                    <div class="tech-card" data-tech-card data-reveal>
+                        <div class="tech-card-icon">
+                            <i data-lucide="cog"></i>
+                        </div>
+                        <h3 class="tech-card-title" data-en="Robotic Dispensing" data-ar="التوزيع الروبوتي">Robotic Dispensing</h3>
+                        <p class="tech-card-text" 
+                            data-en="28BYJ-48 stepper motors provide precise rotational control for accurate pill positioning and dispensing." 
+                            data-ar="توفر محركات 28BYJ-48 الخطوية تحكماً دورانياً دقيقاً لتحديد موضع الدواء وتوزيعه بدقة.">
+                            28BYJ-48 stepper motors provide precise rotational 
+                            control for accurate pill positioning and dispensing.
+                        </p>
+                        <div class="tech-card-detail" 
+                            data-en="Two 28BYJ-48 stepper motors are controlled by the ESP32 through ULN2003 driver boards. Each motor provides 4096 steps per revolution with gear reduction, enabling accurate positioning of the medication compartments and controlled pill release." 
+                            data-ar="يتم التحكم في محركين خطويين من نوع 28BYJ-48 بواسطة وحدة ESP32 عبر لوحات تشغيل ULN2003. ويوفر كل محرك 4096 خطوة في كل دورة بفضل نظام التروس، مما يسمح بتحديد موضع حجرات الدواء بدقة والتحكم في إخراج الحبوب.">
+                            Two 28BYJ-48 stepper motors are controlled by the ESP32 through ULN2003 driver boards. Each motor provides 4096 steps per revolution with gear reduction, enabling accurate positioning of the medication compartments and controlled pill release.
+                        </div>
+                    </div>
+
+                    <div class="tech-card" data-tech-card data-reveal>
+                        <div class="tech-card-icon">
+                            <i data-lucide="cloud"></i>
+                        </div>
+                        <h3 class="tech-card-title" data-en="Cloud Infrastructure" data-ar="البنية السحابية">Cloud Infrastructure</h3>
+                        <p class="tech-card-text" data-en="Firebase Firestore integration for secure synchronization of medication logs and schedules." data-ar="تكامل مع Firebase Firestore للمزامنة الآمنة لسجلات الأدوية والجداول الزمنية.">
+                            Firebase Firestore integration for secure 
+                            synchronization of medication logs and schedules.
+                        </p>
+                        <div class="tech-card-detail" data-en="The cloud backend uses Firebase Firestore as the primary database platform to synchronize medication schedules, dispensing logs, and user data between the device, mobile application, and doctor monitoring portal." data-ar="تستخدم الواجهة الخلفية السحابية Firebase Firestore كمنصة قاعدة البيانات الأساسية لمزامنة جداول الأدوية وسجلات التوزيع وبيانات المستخدم بين الجهاز وتطبيق الهاتف المحمول وبوابة مراقبة الطبيب.">
+                            The cloud backend uses Firebase Firestore as the primary database platform to synchronize medication schedules, dispensing logs, and user data between the device, mobile application, and doctor monitoring portal.
+                        </div>
+                    </div>
+
+                    <div class="tech-card" data-tech-card data-reveal>
+                        <div class="tech-card-icon">
+                            <i data-lucide="lock"></i>
+                        </div>
+                        <h3 class="tech-card-title" data-en="Security Protocols" data-ar="بروتوكولات الأمان">Security Protocols</h3>
+                        <p class="tech-card-text" data-en="Digital locking mechanisms combined with biometric and password-based access control." data-ar="آليات قفل رقمية مجتمعة مع التحكم في الوصول البيومتري والقائم على كلمة المرور.">
+                            Digital locking mechanisms combined with biometric 
+                            and password-based access control.
+                        </p>
+                        <div class="tech-card-detail" data-en="The system uses fingerprint authentication and a password-protected electric lock to prevent unauthorized access. The access code changes every 12 or 24 hours and is sent to the owner, providing an additional layer of physical security." data-ar="يستخدم النظام المصادقة بالبصمة وقفل كهربائي محمي بكلمة مرور لمنع الوصول غير المصرح به. يتغير رمز الوصول كل 12 أو 24 ساعة ويُرسل إلى المالك، مما يوفر طبقة إضافية من الأمان المادي.">
+                            The system uses fingerprint authentication and a password-protected electric lock to prevent unauthorized access. The access code changes every 12 or 24 hours and is sent to the owner, providing an additional layer of physical security.
+                        </div>
+                    </div>
+
+                    <div class="tech-card" data-tech-card data-reveal>
+                        <div class="tech-card-icon">
+                            <i data-lucide="bell"></i>
+                        </div>
+                        <h3 class="tech-card-title" data-en="Smart Notifications" data-ar="الإشعارات الذكية">Smart Notifications</h3>
+                        <p class="tech-card-text" data-en="Local audiovisual alerts synchronized with mobile push notifications." data-ar="تنبيهات صوتية ومرئية محلية متزامنة مع إشعارات الهاتف المحمول.">
+                            Local audiovisual alerts synchronized with 
+                            mobile push notifications.
+                        </p>
+                        <div class="tech-card-detail" data-en="The notification system combines an active buzzer for audio alerts with LED status indicators for visual notifications." data-ar="يجمع نظام الإشعارات بين صفارة نشطة للتنبيهات الصوتية ومؤشرات LED للحالة للإشعارات المرئية.">
+                            The notification system combines an active buzzer for audio alerts with LED status indicators for visual notifications.
+                        </div>
+                    </div>
+
+                    <div class="tech-card" data-tech-card data-reveal>
+                        <div class="tech-card-icon">
+                            <i data-lucide="calendar-clock"></i>
+                        </div>
+                        <h3 class="tech-card-title" data-en="Inventory Intelligence" data-ar="ذكاء المخزون">Inventory Intelligence</h3>
+                        <p class="tech-card-text" data-en="Automated tracking of dispensed doses and expiration dates through cloud logging." data-ar="تتبع آلي للجرعات الموزعة وتواريخ انتهاء الصلاحية من خلال التسجيل السحابي.">
+                            Automated tracking of dispensed doses and expiration 
+                            dates through cloud logging.
+                        </p>
+                        <div class="tech-card-detail" data-en="The system tracks medication dispensing events and expiration dates using cloud-based logs. Each dispensing operation is recorded with the medication type, quantity, and timestamp to monitor adherence and inventory status." data-ar="يتتبع النظام أحداث توزيع الأدوية وتواريخ انتهاء الصلاحية باستخدام السجلات السحابية. يتم تسجيل كل عملية توزيع مع نوع الدواء والكمية والطابع الزمني لمراقبة الالتزام وحالة المخزون.">
+                            The system tracks medication dispensing events and expiration dates using cloud-based logs. Each dispensing operation is recorded with the medication type, quantity, and timestamp to monitor adherence and inventory status.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3D Model Viewer Section -->
+        <section class="section model-section" id="device-model">
+            <div class="container">
+                <div class="section-header section-header-full">
+                    <span class="section-number" data-reveal>02.5</span>
+                    <h2 class="section-title-large" data-reveal data-en="Interactive Device Model" data-ar="نموذج الجهاز التفاعلي">
+                        Interactive <span class="italic">Device Model</span>
+                    </h2>
+                    <p class="section-description" data-reveal data-en="Explore the Easy Pills device in 3D. Click and drag to rotate, scroll to zoom." data-ar="استكشف جهاز إيزي بيلز ثلاثي الأبعاد. انقر واسحب للتدوير، ومرر للتكبير.">
+                        Explore the Easy Pills device in 3D. Click and drag to rotate, scroll to zoom.
+                    </p>
+                </div>
+
+                <div class="model-viewer-container" data-reveal>
+                    <div class="model-viewer" id="model-viewer">
+                        <div class="model-loading" id="model-loading">
+                            <div class="model-loading-spinner"></div>
+                            <span data-en="Loading 3D Model..." data-ar="جاري تحميل النموذج...">Loading 3D Model...</span>
+                        </div>
+                    </div>
+                    <div class="model-controls">
+                        <button class="model-control-btn" id="reset-view" data-magnetic aria-label="Reset view">
+                            <i data-lucide="rotate-ccw"></i>
+                            <span data-en="Reset View" data-ar="إعادة ضبط">Reset View</span>
+                        </button>
+                        <button class="model-control-btn" id="auto-rotate-toggle" data-magnetic aria-label="Toggle auto-rotate">
+                            <i data-lucide="refresh-cw"></i>
+                            <span data-en="Auto Rotate" data-ar="دوران تلقائي">Auto Rotate</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mobile App Section -->
+        <section class="section mobile-app-section" id="mobile-app">
+            <div class="container">
+                <div class="section-header section-header-full">
+                    <span class="section-number" data-reveal>03</span>
+                    <h2 class="section-title-large" data-reveal data-en="Mobile Application" data-ar="تطبيق الهاتف">
+                        Mobile <span class="italic">Application</span>
+                    </h2>
+                    <p class="section-description" data-reveal data-en="A comprehensive mobile app for patients and doctors to manage medication adherence remotely." data-ar="تطبيق هاتف شامل للمرضى والأطباء لإدارة الالتزام بالأدوية عن بُعد.">
+                        A comprehensive mobile app for patients and doctors to manage medication adherence remotely.
+                    </p>
+                </div>
+
+                <div class="mobile-app-grid" data-reveal>
+                    <!-- Patient App -->
+                    <div class="mobile-app-card">
+                        <div class="mobile-app-header">
+                            <div class="mobile-app-icon">
+                                <i data-lucide="smartphone"></i>
+                            </div>
+                            <h3 class="mobile-app-title" data-en="Patient App" data-ar="تطبيق المريض">Patient App</h3>
+                            <p class="mobile-app-subtitle" data-en="5 tabs for complete medication management" data-ar="5 تبويبات لإدارة الأدوية بشكل كامل">5 tabs for complete medication management</p>
+                        </div>
+                        <div class="mobile-app-features">
+                            <div class="mobile-app-feature">
+                                <span class="mobile-app-feature-icon">🏠</span>
+                                <div class="mobile-app-feature-content">
+                                    <h4 class="mobile-app-feature-title" data-en="Home Dashboard" data-ar="الصفحة الرئيسية">Home Dashboard</h4>
+                                    <p class="mobile-app-feature-text" data-en="Next dose countdown, daily stats, and recent activity" data-ar="العد التنازلي للجرعة التالية، إحصائيات يومية، والنشاط الأخير">Next dose countdown, daily stats, and recent activity</p>
+                                </div>
+                            </div>
+                            <div class="mobile-app-feature">
+                                <span class="mobile-app-feature-icon">📦</span>
+                                <div class="mobile-app-feature-content">
+                                    <h4 class="mobile-app-feature-title" data-en="Inventory" data-ar="المخزون">Inventory</h4>
+                                    <p class="mobile-app-feature-text" data-en="6 compartments with stock levels and expiry tracking" data-ar="6 حجرات مع مستويات المخزون وتتبع تاريخ الانتهاء">6 compartments with stock levels and expiry tracking</p>
+                                </div>
+                            </div>
+                            <div class="mobile-app-feature">
+                                <span class="mobile-app-feature-icon">📅</span>
+                                <div class="mobile-app-feature-content">
+                                    <h4 class="mobile-app-feature-title" data-en="Schedule" data-ar="الجدول">Schedule</h4>
+                                    <p class="mobile-app-feature-text" data-en="Manage dose times grouped by morning, afternoon, evening" data-ar="إدارة أوقات الجرعات مقسمة صباحاً وبعد الظهر ومساءً">Manage dose times grouped by morning, afternoon, evening</p>
+                                </div>
+                            </div>
+                            <div class="mobile-app-feature">
+                                <span class="mobile-app-feature-icon">🔒</span>
+                                <div class="mobile-app-feature-content">
+                                    <h4 class="mobile-app-feature-title" data-en="Access Control" data-ar="التحكم في الوصول">Access Control</h4>
+                                    <p class="mobile-app-feature-text" data-en="Fingerprint enrollment, user roles, and access logs" data-ar="تسجيل البصمات، أدوار المستخدمين، وسجلات الوصول">Fingerprint enrollment, user roles, and access logs</p>
+                                </div>
+                            </div>
+                            <div class="mobile-app-feature">
+                                <span class="mobile-app-feature-icon">👤</span>
+                                <div class="mobile-app-feature-content">
+                                    <h4 class="mobile-app-feature-title" data-en="Profile" data-ar="الملف الشخصي">Profile</h4>
+                                    <p class="mobile-app-feature-text" data-en="Account settings, doctor linking, and preferences" data-ar="إعدادات الحساب، ربط الطبيب، والتفضيلات">Account settings, doctor linking, and preferences</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Doctor App -->
+                    <div class="mobile-app-card">
+                        <div class="mobile-app-header">
+                            <div class="mobile-app-icon">
+                                <i data-lucide="stethoscope"></i>
+                            </div>
+                            <h3 class="mobile-app-title" data-en="Doctor App" data-ar="تطبيق الطبيب">Doctor App</h3>
+                            <p class="mobile-app-subtitle" data-en="4 tabs for patient monitoring and management" data-ar="4 تبويبات لمراقبة وإدارة المرضى">4 tabs for patient monitoring and management</p>
+                        </div>
+                        <div class="mobile-app-features">
+                            <div class="mobile-app-feature">
+                                <span class="mobile-app-feature-icon">🏠</span>
+                                <div class="mobile-app-feature-content">
+                                    <h4 class="mobile-app-feature-title" data-en="Dashboard" data-ar="لوحة التحكم">Dashboard</h4>
+                                    <p class="mobile-app-feature-text" data-en="Patient overview, missed dose alerts, and adherence stats" data-ar="نظرة عامة على المرضى، تنبيهات الجرعات الفائتة، وإحصائيات الالتزام">Patient overview, missed dose alerts, and adherence stats</p>
+                                </div>
+                            </div>
+                            <div class="mobile-app-feature">
+                                <span class="mobile-app-feature-icon">👥</span>
+                                <div class="mobile-app-feature-content">
+                                    <h4 class="mobile-app-feature-title" data-en="Patients" data-ar="المرضى">Patients</h4>
+                                    <p class="mobile-app-feature-text" data-en="7-day adherence heatmap, schedule editing, patient details" data-ar="خريطة حرارية للالتزام لمدة 7 أيام، تعديل الجدول، تفاصيل المريض">7-day adherence heatmap, schedule editing, patient details</p>
+                                </div>
+                            </div>
+                            <div class="mobile-app-feature">
+                                <span class="mobile-app-feature-icon">📅</span>
+                                <div class="mobile-app-feature-content">
+                                    <h4 class="mobile-app-feature-title" data-en="Schedule" data-ar="الجدول">Schedule</h4>
+                                    <p class="mobile-app-feature-text" data-en="View all patient doses, track taken/missed/pending status" data-ar="عرض جميع جرعات المرضى، تتبع حالات تناول/فائت/معلق">View all patient doses, track taken/missed/pending status</p>
+                                </div>
+                            </div>
+                            <div class="mobile-app-feature">
+                                <span class="mobile-app-feature-icon">👤</span>
+                                <div class="mobile-app-feature-content">
+                                    <h4 class="mobile-app-feature-title" data-en="Profile" data-ar="الملف الشخصي">Profile</h4>
+                                    <p class="mobile-app-feature-text" data-en="Doctor account settings and professional information" data-ar="إعدادات حساب الطبيب والمعلومات المهنية">Doctor account settings and professional information</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tech Stack -->
+                <div class="mobile-app-tech" data-reveal>
+                    <div class="section-header">
+                        <h3 class="section-label" data-en="Technology Stack" data-ar="مجموعة التقنيات">Technology Stack</h3>
+                    </div>
+                    <div class="tech-chips">
+                        <span class="tech-chip">React Native</span>
+                        <span class="tech-chip">Expo</span>
+                        <span class="tech-chip">Firebase Auth</span>
+                        <span class="tech-chip">Firebase Firestore</span>
+                        <span class="tech-chip">React Navigation</span>
+                        <span class="tech-chip">AsyncStorage</span>
+                    </div>
+                </div>
+
+                <!-- View Full Design Button -->
+                <div class="mobile-app-cta" data-reveal>
+                    <a href="report_design.html" class="btn btn-outline" target="_blank" data-magnetic>
+                        <span data-en="View Full App Design" data-ar="عرض تصميم التطبيق الكامل">View Full App Design</span>
+                        <i data-lucide="external-link"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Card Modal -->
+        <div class="tech-modal-overlay" id="tech-modal-overlay">
+            <div class="tech-modal" id="tech-modal">
+                <button class="tech-modal-close" id="tech-modal-close" aria-label="Close">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18"></path>
+                        <path d="m6 6 12 12"></path>
+                    </svg>
+                </button>
+                <div class="tech-modal-content">
+                    <div class="tech-modal-icon" id="tech-modal-icon"></div>
+                    <h3 class="tech-modal-title" id="tech-modal-title"></h3>
+                    <p class="tech-modal-text" id="tech-modal-text"></p>
+                    <div class="tech-modal-detail" id="tech-modal-detail"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Process Section -->
+        <section class="section process-section" id="process">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number" data-reveal>04</span>
+                    <h2 class="section-title-large" data-reveal data-en="Process Architecture" data-ar="هندسة العمليات">
+                        Process <span class="italic">Architecture</span>
+                    </h2>
+                </div>
+
+                <div class="process-timeline">
+                    <div class="process-step" data-reveal>
+                        <div class="process-step-number">01</div>
+                        <div class="process-step-content">
+                            <div class="process-step-line"></div>
+                            <h3 class="process-step-title" data-en="Configuration" data-ar="الإعداد">Configuration</h3>
+                            <p class="process-step-text" data-en="Prescription schedule is set via App." data-ar="يتم تعيين جدول الوصفة الطبية عبر التطبيق.">Prescription schedule is set via App.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step" data-reveal>
+                        <div class="process-step-number">02</div>
+                        <div class="process-step-content">
+                            <div class="process-step-line"></div>
+                            <h3 class="process-step-title" data-en="Notification" data-ar="الإشعار">Notification</h3>
+                            <p class="process-step-text" data-en="Device alerts user at scheduled time." data-ar="يُنبّه الجهاز المستخدم في الوقت المحدد.">Device alerts user at scheduled time.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step" data-reveal>
+                        <div class="process-step-number">03</div>
+                        <div class="process-step-content">
+                            <div class="process-step-line"></div>
+                            <h3 class="process-step-title" data-en="Authentication" data-ar="المصادقة">Authentication</h3>
+                            <p class="process-step-text" data-en="Biometric scan verifies patient identity." data-ar="تتحقق البصمة البيومترية من هوية المريض.">Biometric scan verifies patient identity.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step" data-reveal>
+                        <div class="process-step-number">04</div>
+                        <div class="process-step-content">
+                            <div class="process-step-line"></div>
+                            <h3 class="process-step-title" data-en="Actuation" data-ar="التشغيل">Actuation</h3>
+                            <p class="process-step-text" data-en="Motor drives dispensing mechanism." data-ar="يُشغّل المحرك آلية التوزيع.">Motor drives dispensing mechanism.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step" data-reveal>
+                        <div class="process-step-number">05</div>
+                        <div class="process-step-content">
+                            <div class="process-step-line"></div>
+                            <h3 class="process-step-title" data-en="Telemetry" data-ar="القياس عن بُعد">Telemetry</h3>
+                            <p class="process-step-text" data-en="Adherence event logged to cloud." data-ar="يُسجَّل حدث الالتزام في السحابة.">Adherence event logged to cloud.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Status Section -->
+        <section class="section status-section" id="status">
+            <div class="container">
+                <div class="status-grid">
+                    <div class="status-stack">
+                        <div class="section-header">
+                            <span class="section-number" data-reveal>05</span>
+                            <h2 class="section-label" data-reveal data-en="Technology Stack" data-ar="مجموعة التقنيات">Technology Stack</h2>
+                        </div>
+
+                        <div class="stack-list">
+                            <div class="stack-item" data-reveal>
+                                <div class="stack-item-icon">
+                                    <i data-lucide="cpu"></i>
+                                </div>
+                                <div class="stack-item-content">
+                                    <h4 class="stack-item-title" data-en="Embedded Hardware" data-ar="الأجهزة المدمجة">Embedded Hardware</h4>
+                                    <p class="stack-item-text" data-en="ESP32 MCU • 28BYJ-48 Stepper Motors • AS608 Fingerprint Sensor • TM1637 4-Digit Display" data-ar="متحكم ESP32 • محركات خطوية 28BYJ-48 • مستشعر بصمة AS608 • شاشة TM1637 رباعية الأرقام">
+                                        ESP32 MCU • 28BYJ-48 Stepper Motors • AS608 Fingerprint Sensor • TM1637 4-Digit Display
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="stack-item" data-reveal>
+                                <div class="stack-item-icon">
+                                    <i data-lucide="database"></i>
+                                </div>
+                                <div class="stack-item-content">
+                                    <h4 class="stack-item-title" data-en="Software & Cloud" data-ar="البرمجيات والسحابة">Software & Cloud</h4>
+                                    <p class="stack-item-text" data-en="C++ Firmware • React Native Mobile Application • Firebase Realtime DB • MQTT Protocols" data-ar="برنامج C++ الثابت • تطبيق React Native للهاتف • قاعدة بيانات Firebase • بروتوكولات MQTT">
+                                        C++ Firmware • React Native Mobile Application • Firebase Realtime DB • MQTT Protocols
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="status-progress">
+                        <div class="section-header">
+                            <h2 class="section-label" data-reveal data-en="Development Status" data-ar="حالة التطوير">Development Status</h2>
+                        </div>
+
+                        <div class="progress-list">
+                            <div class="progress-item" data-reveal>
+                                <span class="progress-item-label" data-en="Hardware Prototyping" data-ar="النموذج الأولي للأجهزة">Hardware Prototyping</span>
+                                <span class="progress-item-status progress-item-status--progress" data-en="In Progress" data-ar="قيد التنفيذ">In Progress</span>
+                            </div>
+                            <div class="progress-item" data-reveal>
+                                <span class="progress-item-label" data-en="Firmware Logic" data-ar="منطق البرنامج الثابت">Firmware Logic</span>
+                                <span class="progress-item-status progress-item-status--progress" data-en="In Progress" data-ar="قيد التنفيذ">In Progress</span>
+                            </div>
+                            <div class="progress-item" data-reveal>
+                                <span class="progress-item-label" data-en="Cloud Integration" data-ar="التكامل السحابي">Cloud Integration</span>
+                                <span class="progress-item-status progress-item-status--progress" data-en="In Progress" data-ar="قيد التنفيذ">In Progress</span>
+                            </div>
+                            <div class="progress-item" data-reveal>
+                                <span class="progress-item-label" data-en="Mobile App UI" data-ar="واجهة تطبيق الهاتف">Mobile App UI</span>
+                                <span class="progress-item-status progress-item-status--progress" data-en="In Progress" data-ar="قيد التنفيذ">In Progress</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Build Gallery Section - real photos of the prototype -->
+        <section class="section gallery-section" id="gallery">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number" data-reveal>04.5</span>
+                    <h2 class="section-title-large" data-reveal data-en="From Design to Device" data-ar="من التصميم إلى الجهاز">
+                        From Design to <span class="italic">Device</span>
+                    </h2>
+                    <p class="section-description" data-reveal data-en="Not just a concept — a working prototype we designed, 3D-printed, wired, and tested." data-ar="ليست مجرد فكرة — بل نموذج أولي عامل قمنا بتصميمه وطباعته ثلاثية الأبعاد وتوصيله واختباره.">
+                        Not just a concept — a working prototype we designed, 3D-printed, wired, and tested.
+                    </p>
+                </div>
+
+                <div class="cardstack" data-reveal>
+                    <div class="cardstack-stage" id="build-stage" tabindex="0" aria-label="Build gallery">
+                        <article class="stack-card">
+                            <img src="images/gallery-device.jpg" alt="Assembled EasyPills device" draggable="false">
+                            <div class="stack-card-overlay">
+                                <h3 class="stack-card-title" data-en="The finished device" data-ar="الجهاز النهائي">The finished device</h3>
+                                <p class="stack-card-desc" data-en="Status LEDs, countdown display, fingerprint sensor &amp; chute" data-ar="مؤشرات الحالة وشاشة العدّ والبصمة وفتحة التوزيع">Status LEDs, countdown display, fingerprint sensor &amp; chute</p>
+                            </div>
+                        </article>
+                        <article class="stack-card">
+                            <img src="images/gallery-fingerprint.jpg" alt="AS608 fingerprint sensor" draggable="false">
+                            <div class="stack-card-overlay">
+                                <h3 class="stack-card-title" data-en="Fingerprint sensor" data-ar="حساس البصمة">Fingerprint sensor</h3>
+                                <p class="stack-card-desc" data-en="AS608 biometric authentication" data-ar="مصادقة بيومترية AS608">AS608 biometric authentication</p>
+                            </div>
+                        </article>
+                        <article class="stack-card">
+                            <img src="images/gallery-print.jpg" alt="3D printing the carousel" draggable="false">
+                            <div class="stack-card-overlay">
+                                <h3 class="stack-card-title" data-en="3D printing" data-ar="الطباعة ثلاثية الأبعاد">3D printing</h3>
+                                <p class="stack-card-desc" data-en="Printing the parts in PLA" data-ar="طباعة الأجزاء بمادة PLA">Printing the parts in PLA</p>
+                            </div>
+                        </article>
+                        <article class="stack-card">
+                            <img src="images/gallery-breadboard.jpg" alt="Breadboard electronics prototype" draggable="false">
+                            <div class="stack-card-overlay">
+                                <h3 class="stack-card-title" data-en="Electronics" data-ar="الإلكترونيات">Electronics</h3>
+                                <p class="stack-card-desc" data-en="Wiring &amp; testing on the breadboard" data-ar="التوصيل والاختبار على لوحة التجارب">Wiring &amp; testing on the breadboard</p>
+                            </div>
+                        </article>
+                        <article class="stack-card">
+                            <img src="images/gallery-mechanism.jpg" alt="Rack-and-pinion pill ejector" draggable="false">
+                            <div class="stack-card-overlay">
+                                <h3 class="stack-card-title" data-en="Pill ejector" data-ar="آلية الإخراج">Pill ejector</h3>
+                                <p class="stack-card-desc" data-en="Rack-and-pinion pusher" data-ar="دافع بالترس والمسنن">Rack-and-pinion pusher</p>
+                            </div>
+                        </article>
+                        <article class="stack-card">
+                            <img src="images/gallery-stepper.jpg" alt="28BYJ-48 stepper motor" draggable="false">
+                            <div class="stack-card-overlay">
+                                <h3 class="stack-card-title" data-en="Stepper motor" data-ar="محرك خطوي">Stepper motor</h3>
+                                <p class="stack-card-desc" data-en="28BYJ-48 turns the carousel" data-ar="محرك 28BYJ-48 يُدير القرص">28BYJ-48 turns the carousel</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="cardstack-dots" id="build-dots"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section - Oovra Style with Animated Bars -->
+        <section class="section team-section" id="team">
+            <div class="container">
+                <div class="section-header section-header-center">
+                    <span class="section-number" data-reveal>06</span>
+                    <h2 class="section-title-large" data-reveal data-en="Project Team" data-ar="فريق المشروع">
+                        Project <span class="italic">Team</span>
+                    </h2>
+                    <p class="section-description" data-reveal data-en="Meet the talented engineers behind Easy Pills" data-ar="تعرّف على المهندسين الموهوبين خلف إيزي بيلز">
+                        Meet the talented engineers behind Easy Pills
+                    </p>
+                </div>
+
+                <div class="team-bars-container">
+                    <div class="team-bars">
+                        <div class="team-bar team-bar-1" data-member="giorgi">
+                            <div class="team-bar-pattern"></div>
+                            <div class="team-bar-content">
+                                <span class="team-bar-number">01</span>
+                                <h3 class="team-bar-name" data-en="Giorgi Berikashvili" data-ar="جيورجي بيريكاشفيلي">Giorgi Berikashvili</h3>
+                                <span class="team-bar-role" data-en="Hardware Engineering" data-ar="هندسة الأجهزة">Hardware & Backend Engineer</span>
+                            </div>
+                        </div>
+                        <div class="team-bar team-bar-2" data-member="teodore">
+                            <div class="team-bar-pattern"></div>
+                            <div class="team-bar-content">
+                                <span class="team-bar-number">02</span>
+                                <h3 class="team-bar-name" data-en="Teodore Gelashvili" data-ar="تيودور غيلاشفيلي">Teodore Gelashvili</h3>
+                                <span class="team-bar-role" data-en="Firmware Development" data-ar="تطوير البرنامج الثابت">Firmware & Systems Engineer</span>
+                            </div>
+                        </div>
+                        <div class="team-bar team-bar-3" data-member="yousef">
+                            <div class="team-bar-pattern"></div>
+                            <div class="team-bar-content">
+                                <span class="team-bar-number">03</span>
+                                <h3 class="team-bar-name" data-en="Yousef Maher" data-ar="يوسف ماهر">Yousef Maher</h3>
+                                <span class="team-bar-role" data-en="Cloud Architecture" data-ar="هندسة السحابة">Cloud & Integration Engineer</span>
+                            </div>
+                        </div>
+                        <div class="team-bar team-bar-4" data-member="rayan">
+                            <div class="team-bar-pattern"></div>
+                            <div class="team-bar-content">
+                                <span class="team-bar-number">04</span>
+                                <h3 class="team-bar-name" data-en="Rayan Jalwan" data-ar="ريان جلوان">Rayan Jalwan</h3>
+                                <span class="team-bar-role" data-en="Mobile Application" data-ar="تطبيق الهاتف">Mobile Application Developer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section contact-section" id="contact">
+            <div class="container">
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <div class="section-header">
+                            <span class="section-number" data-reveal>07</span>
+                            <h2 class="section-label" data-reveal data-en="Get In Touch" data-ar="تواصل معنا">Get In Touch</h2>
+                        </div>
+                        <h3 class="contact-title" data-reveal data-en="Let's Work Together" data-ar="لنعمل معاً">
+                            Let's Work <span class="italic">Together</span>
+                        </h3>
+                        <p class="contact-text" data-reveal data-en="Have questions about Easy Pills or interested in collaboration? We'd love to hear from you. Reach out and let's discuss how we can improve medication adherence together." data-ar="هل لديك أسئلة حول إيزي بيلز أو مهتم بالتعاون؟ يسعدنا سماعك. تواصل معنا ودعنا نناقش كيف يمكننا تحسين الالتزام بالأدوية معاً.">
+                            Have questions about Easy Pills or interested in collaboration? 
+                            We'd love to hear from you. Reach out and let's discuss how we 
+                            can improve medication adherence together.
+                        </p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-detail" data-reveal>
+                                <div class="contact-detail-icon">
+                                    <i data-lucide="mail"></i>
+                                </div>
+                                <div class="contact-detail-content">
+                                    <span class="contact-detail-label" data-en="Email Us" data-ar="راسلنا">Email Us</span>
+                                    <a href="mailto:yousefmaher.1@iliauni.edu.ge" class="contact-detail-value">yousefmaher.1@iliauni.edu.ge</a>
+                                </div>
+                            </div>
+                            <div class="contact-detail" data-reveal>
+                                <div class="contact-detail-icon">
+                                    <i data-lucide="map-pin"></i>
+                                </div>
+                                <div class="contact-detail-content">
+                                    <span class="contact-detail-label" data-en="Location" data-ar="الموقع">Location</span>
+                                    <span class="contact-detail-value" data-en="Ilia State University, Tbilisi" data-ar="جامعة إيليا الحكومية، تبليسي">Ilia State University, Tbilisi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form-wrapper" data-reveal>
+                        <form class="contact-form" id="contact-form">
+                            <div class="form-group">
+                                <label class="form-label" for="name" data-en="Your Name" data-ar="اسمك">Your Name</label>
+                                <input type="text" id="name" class="form-input" placeholder="Yousef" data-placeholder-en="Yousef" data-placeholder-ar="يوسف" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="email" data-en="Email Address" data-ar="البريد الإلكتروني">Email Address</label>
+                                <input type="email" id="email" class="form-input" placeholder="yousef@example.com" data-placeholder-en="yousef@example.com" data-placeholder-ar="yousef@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="subject" data-en="Subject" data-ar="الموضوع">Subject</label>
+                                <input type="text" id="subject" class="form-input" placeholder="How can we help?" data-placeholder-en="How can we help?" data-placeholder-ar="كيف يمكننا مساعدتك؟" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="message" data-en="Message" data-ar="الرسالة">Message</label>
+                                <textarea id="message" class="form-textarea" rows="5" placeholder="Tell us about your inquiry..." data-placeholder-en="Tell us about your inquiry..." data-placeholder-ar="أخبرنا عن استفسارك..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">
+                                <span data-en="Send Message" data-ar="إرسال الرسالة">Send Message</span>
+                                <span class="btn-arrow">→</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <h3 class="footer-title">Easy<span class="italic">Pills</span></h3>
+                    <p class="footer-subtitle" data-en="Intelligent Medication Management" data-ar="إدارة الأدوية الذكية">Intelligent Medication Management</p>
+                </div>
+
+                <div class="footer-info">
+                    <p class="footer-org" data-en="Ilia State University" data-ar="جامعة إيليا الحكومية">Ilia State University</p>
+                    <p class="footer-project" data-en="Senior Design Project 2026" data-ar="مشروع التصميم النهائي 2026">Senior Design Project 2026</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copyright" data-en="© 2026 Easy Pills. All rights reserved." data-ar="© 2026 إيزي بيلز. جميع الحقوق محفوظة.">© 2026 Easy Pills. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot Toggle Button -->
+    <button class="chat-toggle" id="chat-toggle" aria-label="Open AI Chat">
+        <svg class="chat-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z"></path>
+        </svg>
+        <svg class="chat-close-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+        </svg>
+    </button>
+
+    <!-- Chat Sidebar Overlay -->
+    <div class="chat-overlay" id="chat-overlay"></div>
+
+    <!-- AI Chatbot Sidebar -->
+    <aside class="chat-sidebar" id="chat-sidebar">
+        <div class="chat-header">
+            <div class="chat-header-left">
+                <div class="chat-header-logo">
+                    <div class="chat-logo-icon">
+                        <i data-lucide="pill"></i>
+                    </div>
+                    <span class="chat-logo-text">Easy<span class="italic">Pills</span></span>
+                </div>
+            </div>
+            <button class="chat-close" id="chat-close" aria-label="Close chat">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18"></path>
+                    <path d="m6 6 12 12"></path>
+                </svg>
+            </button>
+        </div>
+        
+        <div class="chat-messages" id="chat-messages" data-lenis-prevent>
+        </div>
+        
+        <div class="chat-input-container">
+            <form class="chat-input-form" id="chat-form">
+                <textarea 
+                    class="chat-input" 
+                    id="chat-input" 
+                    placeholder="Ask about Easy Pills..."
+                    data-placeholder-en="Ask about Easy Pills..."
+                    data-placeholder-ar="اسأل عن إيزي بيلز..."
+                    rows="1"
+                    data-lenis-prevent
+                ></textarea>
+                <button type="submit" class="chat-send-btn" id="chat-send-btn" aria-label="Send message">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m22 2-7 20-4-9-9-4Z"></path>
+                        <path d="M22 2 11 13"></path>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <!-- Lightbox overlay for enlarged gallery images -->
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+        <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+        <img class="lightbox-img" id="lightbox-img" src="" alt="">
+    </div>
+
+    <script src="script.js?v=3"></script>
+    <script src="ai-chat.js"></script>
+</body>
+</html>

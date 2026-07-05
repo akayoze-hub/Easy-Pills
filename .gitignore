@@ -1,0 +1,46 @@
+# ============================================
+# EasyPills — root .gitignore (app + esp32 + landing)
+# ============================================
+
+# --- Node / JS dependencies ---
+node_modules/
+**/node_modules/
+
+# --- Expo (mobile app) ---
+app/.expo/
+app/dist/
+app/web-build/
+app/expo-env.d.ts
+app/app-example/
+app/.kotlin/
+app/*.orig.*
+app/*.jks
+app/*.p8
+app/*.p12
+app/*.key
+app/*.mobileprovision
+app/.metro-health-check*
+app/npm-debug.*
+app/yarn-debug.*
+app/yarn-error.*
+app/*.tsbuildinfo
+app/eas-error.txt
+/app/ios
+/app/android
+
+# --- Landing page secrets ---
+# Contains a real API key locally — never commit it. Copy config.example.js
+# to config.js on any machine that needs to run the site.
+landing/config.js
+
+# --- Claude Code / AI tooling ---
+.claude/
+**/.claude/
+
+# --- OS / editor cruft ---
+.DS_Store
+*.pem
+.env*.local
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
